@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T23:51:32.886895+01:00",
+  "updated": "2026-12-21T00:00:00.924801+01:00",
   "matches": [
     {
       "team": "Celta Fortuna",
@@ -67,56 +67,56 @@
   ],
   "weather": {
     "2026-12-20": {
-      "code": 80,
-      "min": 11.7,
-      "max": 13.4,
-      "prob": 98,
-      "rain": 4.4,
+      "code": null,
+      "min": null,
+      "max": null,
+      "prob": null,
+      "rain": null,
       "bands": [
         {
           "start": 0,
           "end": 9,
-          "code": 80,
-          "min": 11.7,
-          "max": 12.5,
-          "prob": 98,
-          "rain": 4.1
+          "code": null,
+          "min": null,
+          "max": null,
+          "prob": null,
+          "rain": null
         },
         {
           "start": 9,
           "end": 15,
-          "code": 3,
-          "min": 12.2,
-          "max": 13.4,
-          "prob": 8,
-          "rain": 0.1
+          "code": null,
+          "min": null,
+          "max": null,
+          "prob": null,
+          "rain": null
         },
         {
           "start": 15,
           "end": 17,
-          "code": 2,
-          "min": 13.1,
-          "max": 13.4,
-          "prob": 3,
-          "rain": 0.0
+          "code": null,
+          "min": null,
+          "max": null,
+          "prob": null,
+          "rain": null
         },
         {
           "start": 17,
           "end": 21,
-          "code": 3,
-          "min": 11.7,
-          "max": 12.8,
-          "prob": 8,
-          "rain": 0.1
+          "code": null,
+          "min": null,
+          "max": null,
+          "prob": null,
+          "rain": null
         },
         {
           "start": 21,
           "end": 24,
-          "code": 61,
-          "min": 11.7,
-          "max": 11.9,
-          "prob": 38,
-          "rain": 0.1
+          "code": null,
+          "min": null,
+          "max": null,
+          "prob": null,
+          "rain": null
         }
       ]
     },
@@ -484,7 +484,7 @@
           "code": 1,
           "min": 9.7,
           "max": 11.9,
-          "prob": 2,
+          "prob": 0,
           "rain": 0.0
         },
         {
@@ -493,7 +493,7 @@
           "code": 1,
           "min": 8.1,
           "max": 9.4,
-          "prob": 1,
+          "prob": 0,
           "rain": 0.0
         }
       ]
@@ -502,7 +502,7 @@
       "code": 45,
       "min": 0.6,
       "max": 12.2,
-      "prob": 0,
+      "prob": 2,
       "rain": 0.0,
       "bands": [
         {
@@ -538,7 +538,7 @@
           "code": 1,
           "min": 9.4,
           "max": 11.5,
-          "prob": 0,
+          "prob": 1,
           "rain": 0.0
         },
         {
@@ -547,7 +547,7 @@
           "code": 3,
           "min": 5.6,
           "max": 8.2,
-          "prob": 0,
+          "prob": 2,
           "rain": 0.0
         }
       ]
@@ -556,7 +556,7 @@
       "code": 45,
       "min": 3.6,
       "max": 14.1,
-      "prob": 8,
+      "prob": 25,
       "rain": 0.0,
       "bands": [
         {
@@ -565,7 +565,7 @@
           "code": 45,
           "min": 3.6,
           "max": 6.8,
-          "prob": 2,
+          "prob": 12,
           "rain": 0.0
         },
         {
@@ -574,7 +574,7 @@
           "code": 45,
           "min": 8.3,
           "max": 14.1,
-          "prob": 2,
+          "prob": 20,
           "rain": 0.0
         },
         {
@@ -583,7 +583,7 @@
           "code": 3,
           "min": 13.3,
           "max": 13.9,
-          "prob": 2,
+          "prob": 20,
           "rain": 0.0
         },
         {
@@ -592,7 +592,7 @@
           "code": 3,
           "min": 11.2,
           "max": 12.6,
-          "prob": 4,
+          "prob": 22,
           "rain": 0.0
         },
         {
@@ -601,13 +601,11 @@
           "code": 2,
           "min": 10.7,
           "max": 11.0,
-          "prob": 8,
+          "prob": 25,
           "rain": 0.0
         }
       ]
     }
   },
-  "warnings": [
-    "No se pudo actualizar Celta; se conservan los últimos datos disponibles si existen."
-  ]
+  "warnings": []
 }
