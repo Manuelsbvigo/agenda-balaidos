@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T00:00:00.924801+01:00",
+  "updated": "2026-12-21T00:03:17.775157+01:00",
   "matches": [
     {
       "team": "Celta Fortuna",
@@ -66,60 +66,6 @@
     }
   ],
   "weather": {
-    "2026-12-20": {
-      "code": null,
-      "min": null,
-      "max": null,
-      "prob": null,
-      "rain": null,
-      "bands": [
-        {
-          "start": 0,
-          "end": 9,
-          "code": null,
-          "min": null,
-          "max": null,
-          "prob": null,
-          "rain": null
-        },
-        {
-          "start": 9,
-          "end": 15,
-          "code": null,
-          "min": null,
-          "max": null,
-          "prob": null,
-          "rain": null
-        },
-        {
-          "start": 15,
-          "end": 17,
-          "code": null,
-          "min": null,
-          "max": null,
-          "prob": null,
-          "rain": null
-        },
-        {
-          "start": 17,
-          "end": 21,
-          "code": null,
-          "min": null,
-          "max": null,
-          "prob": null,
-          "rain": null
-        },
-        {
-          "start": 21,
-          "end": 24,
-          "code": null,
-          "min": null,
-          "max": null,
-          "prob": null,
-          "rain": null
-        }
-      ]
-    },
     "2026-12-21": {
       "code": 80,
       "min": 10.8,
@@ -603,6 +549,60 @@
           "max": 11.0,
           "prob": 25,
           "rain": 0.0
+        }
+      ]
+    },
+    "2026-12-30": {
+      "code": 51,
+      "min": 7.4,
+      "max": 11.7,
+      "prob": 29,
+      "rain": 2.3,
+      "bands": [
+        {
+          "start": 0,
+          "end": 9,
+          "code": 3,
+          "min": 7.4,
+          "max": 10.5,
+          "prob": 25,
+          "rain": 0.0
+        },
+        {
+          "start": 9,
+          "end": 15,
+          "code": 51,
+          "min": 8.3,
+          "max": 11.4,
+          "prob": 25,
+          "rain": 0.6
+        },
+        {
+          "start": 15,
+          "end": 17,
+          "code": 51,
+          "min": 11.6,
+          "max": 11.6,
+          "prob": 27,
+          "rain": 0.6
+        },
+        {
+          "start": 17,
+          "end": 21,
+          "code": 51,
+          "min": 11.7,
+          "max": 11.7,
+          "prob": 29,
+          "rain": 0.8
+        },
+        {
+          "start": 21,
+          "end": 24,
+          "code": 51,
+          "min": 11.6,
+          "max": 11.7,
+          "prob": 26,
+          "rain": 0.3
         }
       ]
     }
