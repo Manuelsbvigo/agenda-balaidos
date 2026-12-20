@@ -8,8 +8,8 @@ from bs4 import BeautifulSoup
 
 ROOT = 'https://www.laliga.com/'
 TODAY = datetime.now(ZoneInfo('Europe/Madrid')).date()
-START = TODAY.replace(day=1)
-NEXT = (START + timedelta(days=32)).replace(day=1)
+START = TODAY
+NEXT = (TODAY.replace(day=1) + timedelta(days=32)).replace(day=1)
 END = (NEXT + timedelta(days=32)).replace(day=1)
 PATH = Path('agenda.json')
 TEAMS = {'rc-celta': 'Celta', 'rc-celta-b': 'Celta Fortuna'}
@@ -72,12 +72,49 @@ def venue(match):
     return False
 
 def weather():
-    data = get('https://api.open-meteo.com/v1/forecast', params={
+    # Fetch one extra day to obtain the preceding-hour precipitation at
+    # midnight ending the tenth day. Only ten calendar days are published.
+    h = get('https://api.open-meteo.com/v1/forecast', params={
         'latitude': 42.2118, 'longitude': -8.7398, 'timezone': 'Europe/Madrid',
-        'forecast_days': 10, 'daily': 'weather_code,temperature_2m_min,temperature_2m_max,precipitation_probability_max,precipitation_sum'}).json()['daily']
-    return {d: {'code': data['weather_code'][i], 'min': data['temperature_2m_min'][i],
-                'max': data['temperature_2m_max'][i], 'prob': data['precipitation_probability_max'][i],
-                'rain': data['precipitation_sum'][i]} for i, d in enumerate(data['time'])}
+        'timeformat': 'unixtime', 'forecast_days': 11,
+        'hourly': 'weather_code,temperature_2m,precipitation_probability,precipitation'}).json()['hourly']
+    tz = ZoneInfo('Europe/Madrid')
+    by_time = {int(t): i for i, t in enumerate(h['time'])}
+    def values(field, timestamps):
+        if not timestamps or any(t not in by_time for t in timestamps):
+            return None
+        vals = [h[field][by_time[t]] for t in timestamps]
+        return vals if all(v is not None for v in vals) else None
+
+    def aggregate(day, begin, end):
+        midnight = datetime.combine(day, datetime.min.time(), tzinfo=tz)
+        start = int((midnight + timedelta(hours=begin)).timestamp())
+        stop = int((midnight + timedelta(hours=end)).timestamp())
+        # Temperature is instantaneous; precipitation is the preceding hour.
+        instant = list(range(start, stop, 3600))
+        preceding = list(range(start + 3600, stop + 1, 3600))
+        temp = values('temperature_2m', instant)
+        codes = values('weather_code', preceding)
+        prob = values('precipitation_probability', preceding)
+        rain = values('precipitation', preceding)
+        return {'code': max(codes) if codes is not None else None,
+                'min': min(temp) if temp is not None else None,
+                'max': max(temp) if temp is not None else None,
+                'prob': max(prob) if prob is not None else None,
+                'rain': round(sum(rain), 2) if rain is not None else None}
+
+    result = {}
+    for offset in range(10):
+        day = TODAY + timedelta(days=offset)
+        daily = aggregate(day, 0, 24)
+        daily['bands'] = [
+            {'start': begin, 'end': end, **aggregate(day, begin, end)}
+            for begin, end in [(0, 9), (9, 15), (15, 17), (17, 21), (21, 24)]
+        ]
+        if any(b['rain'] is None or b['prob'] is None for b in daily['bands']):
+            print(f'Previsión horaria parcialmente incompleta: {day}')
+        result[day.isoformat()] = daily
+    return result
 
 def main():
     old = json.loads(PATH.read_text(encoding='utf-8')) if PATH.exists() else {}
@@ -86,6 +123,8 @@ def main():
         try:
             candidates = {m['url']: m for kind in ('proximos-partidos', 'resultados') for m in rows(slug, kind)}
             for m in candidates.values():
+                if m['finished']:
+                    continue
                 try:
                     if venue(m):
                         matches.append(m)
@@ -97,7 +136,7 @@ def main():
             print(team, len(candidates), 'candidatos en el periodo')
         except Exception as e:
             print('Error calendario', team, repr(e))
-            matches.extend(m for m in old.get('matches', []) if m['team'] == team and in_window(m['date']))
+            matches.extend(m for m in old.get('matches', []) if m['team'] == team and in_window(m['date']) and not m.get('finished'))
             warnings.append(f'No se pudo actualizar {team}; se conservan los últimos datos disponibles si existen.')
     try:
         forecast = weather()
@@ -114,3 +153,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
