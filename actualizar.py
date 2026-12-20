@@ -71,6 +71,70 @@ def venue(match):
             return True
     return False
 
+CLUB_NEWS = 'https://rccelta.es/categorias-actualidad-club/celtismo/'
+MONTHS = dict(zip('enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(), range(1, 13)))
+
+def rival_key(s):
+    s = norm(s)
+    return ' '.join(x for x in re.findall(r'[a-z0-9]+', s) if x not in {'rc','cd','cf','fc','rcd','ud','sd','sc','real','club','de','a','la'})
+
+def fixture_key(m):
+    return m['team'], rival_key(m['opponent'])
+
+def club_backup(known):
+    # The club publishes ticket announcements in server-rendered news articles.
+    # Only accept a kickoff explicitly tied to a game at Abanca Balaidos.
+    page = soup(CLUB_NEWS)
+    links = list(dict.fromkeys(urljoin(CLUB_NEWS, a['href']) for a in page.select('h2 a[href*="/club/actualidad/"]')
+                              if re.search(r'entrada|horario|partido|derbi', norm(a.get_text(' ', strip=True)))))
+    if not links:
+        raise ValueError('No se encontraron anuncios deportivos del club')
+    found = {}
+    for url in links[:10]:
+        if not url.startswith('https://rccelta.es/club/actualidad/'):
+            continue
+        try:
+            article = soup(url)
+            paragraphs = article.select('.entry-content p')[:3]
+            if not paragraphs:
+                continue
+            body = ' '.join(p.get_text(' ', strip=True) for p in paragraphs)
+            t = norm(body)
+            if 'abanca balaidos' not in t or not re.search(r'\b(recibira|reencontraran en abanca balaidos|acogera)\b', t):
+                continue
+            # Only use a date immediately followed by the kickoff time, not ticket sale times.
+            kickoff = re.search(r'\b(\d{1,2}) de (' + '|'.join(MONTHS) + r')(?: de (20\d{2}))?\s*,?\s*a las\s+(\d{1,2}:\d{2})\b', t)
+            if not kickoff:
+                continue
+            d, month, year, clock = kickoff.groups()
+            dates = [date(int(year), MONTHS[month], int(d))] if year else [date(y, MONTHS[month], int(d)) for y in {TODAY.year, NEXT.year}]
+            day = next((v.isoformat() for v in dates if TODAY < v < END), None)
+            if not day:
+                continue
+            team = 'Celta Fortuna' if 'celta fortuna' in t else 'Celta' if re.search(r'\bcelta\b', t) else None
+            if not team:
+                continue
+            # Match the announced rival to the known fixtures if possible.
+            rival = re.search(r'\brecibirá\s+a(?:l| la)?\s+(.+?)\s+(?:el próximo|el proximo|este|el día|el [a-z]+ \d)', body, re.I)
+            if not rival:
+                rival = re.search(r'\bel Celta(?: Fortuna)? y (?:el |la )?(.+?) se reencontrarán en Abanca Balaídos', body, re.I)
+            if not rival:
+                continue
+            opponent = rival.group(1).strip(' ,')
+            if not opponent or len(opponent) > 60:
+                continue
+            key = team, rival_key(opponent)
+            previous = next((m for m in known if m['team'] == team and not m.get('finished') and (fixture_key(m) == key or (m['date'] == day and set(rival_key(m['opponent']).split()) <= set(key[1].split())))), None)
+            competition = next((label for marker, label in [('laliga hypermotion','LALIGA HYPERMOTION'),('copa del rey','COPA DEL REY'),('europa league','UEFA EUROPA LEAGUE'),('laliga ea sports','LALIGA EA SPORTS')] if marker in t), None)
+            if previous:
+                opponent, competition = previous['opponent'], previous['competition']
+                key = fixture_key(previous)
+            found.setdefault(key, {'team':team,'opponent':opponent,'date':day,'time':clock.zfill(5),
+                                    'competition':competition or 'Competición pendiente de verificar','url':url,'finished':False})
+        except Exception as e:
+            print('Error anuncio club', url, repr(e))
+    return list(found.values())
+
 def weather():
     # Fetch one extra day to obtain the preceding-hour precipitation at
     # midnight ending the tenth day. Only ten calendar days are published.
@@ -119,9 +183,13 @@ def weather():
 def main():
     old = json.loads(PATH.read_text(encoding='utf-8')) if PATH.exists() else {}
     matches, warnings = [], []
+    failed = set()
+    known = list(old.get('matches', []))
+    unverified = set()
     for slug, team in TEAMS.items():
         try:
             candidates = {m['url']: m for kind in ('proximos-partidos', 'resultados') for m in rows(slug, kind)}
+            known.extend(candidates.values())
             for m in candidates.values():
                 if m['finished']:
                     continue
@@ -131,13 +199,28 @@ def main():
                     else:
                         warnings.append(f'{team} · {m["opponent"]} ({m["date"]}): sede Balaídos no verificada; excluido.')
                 except Exception as e:
+                    unverified.add(fixture_key(m))
                     print('Error ficha', m['url'], repr(e))
                     warnings.append(f'{team} · {m["opponent"]}: no se pudo comprobar la sede; excluido.')
             print(team, len(candidates), 'candidatos en el periodo')
         except Exception as e:
+            failed.add(team)
             print('Error calendario', team, repr(e))
             matches.extend(m for m in old.get('matches', []) if m['team'] == team and in_window(m['date']) and not m.get('finished'))
             warnings.append(f'No se pudo actualizar {team}; se conservan los últimos datos disponibles si existen.')
+    try:
+        backup = club_backup(known)
+        print('Fuente independiente RC Celta:', len(backup), 'anuncios con fecha y sede verificadas')
+        for m in backup:
+            key = fixture_key(m)
+            if m['team'] in failed or key in unverified:
+                matches = [p for p in matches if fixture_key(p) != key]
+                matches.append(m)
+                warnings.append(f'{m["team"]} · {m["opponent"]}: datos recuperados del comunicado oficial del RC Celta.')
+    except Exception as e:
+        print('Error fuente secundaria RC Celta', repr(e))
+        if failed or unverified:
+            warnings.append('Fuente secundaria del RC Celta temporalmente no disponible.')
     try:
         forecast = weather()
         if len(forecast) != 10: raise ValueError('Previsión incompleta')
