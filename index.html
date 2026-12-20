@@ -1,67 +1,83 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agenda de Balaídos</title><style>
 :root{color-scheme:light;--ink:#193548;--muted:#526c7c;--line:#dce7ed;--blue:#d9effc;--purple:#efe6ff}*{box-sizing:border-box}body{margin:0;background:#f2f7fa;color:var(--ink);font:15px/1.45 system-ui,sans-serif}main{max-width:1380px;margin:auto;padding:26px 20px 36px}header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 7px;letter-spacing:-.045em}h2{font-size:24px;margin:0 0 14px}h2:first-letter{text-transform:uppercase}p{margin:0}.muted{color:var(--muted)}.legend{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}.dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px}.dot.celta{background:#4aa7dc}.dot.fortuna{background:#9366d5}.month{margin-bottom:26px;background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 14px #14334b08}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.weekday{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:4px}.day{min-height:80px;border:1px solid #e8eef2;border-radius:8px;padding:6px;min-width:0}.day.empty{background:#f7fafb;border:0}.today{border:2px solid #1675ad}.num{font-weight:700;font-size:13px;color:var(--muted);margin:0 0 4px}.match{display:block;color:inherit;text-decoration:none;padding:7px;border-radius:7px;margin-bottom:4px;overflow-wrap:anywhere;border-left:4px solid #4aa7dc;background:var(--blue)}.match.fortuna{background:var(--purple);border-color:#9366d5}.match:hover{outline:2px solid #3279aa}.day.empty{visibility:hidden}.forecast-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin-top:12px}.forecast-card{padding:12px;border-radius:10px;border:1px solid var(--line);border-left:4px solid #4aa7dc;background:#f7fbfd;min-width:0}.forecast-card.fortuna{border-left-color:#9366d5;background:#faf7ff}.forecast-card h3{margin:0 0 3px;font-size:16px}.forecast-card table{width:100%;border-collapse:collapse;font-size:12px;margin-top:9px;font-variant-numeric:tabular-nums}.forecast-card th,.forecast-card td{text-align:center;padding:5px 3px;border-bottom:1px solid var(--line)}.forecast-card th:first-child,.forecast-card td:first-child{text-align:left}.forecast-card tr.kickoff{background:#d9effc;font-weight:800}.forecast-card.fortuna tr.kickoff{background:#e8dbff}.forecast-card .total{font-weight:750;margin-top:8px}.forecast-card .date{font-size:12px;color:var(--muted)}.forecast-card.no-forecast{display:none}.forecast-heading{margin:20px 0 0;font-size:17px}.forecast-heading.only-mobile{display:none}.weather-key{font-size:11px;color:var(--muted);margin:7px 0 0}.team{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.opponent{display:block;font-size:14px;font-weight:750;line-height:1.2}.detail{font-size:11px;line-height:1.4;margin-top:3px}.weather{margin-top:5px;padding-top:5px;border-top:1px solid #19354820;font-size:12px}.note{padding:10px 12px;border-radius:8px;background:#fff0d4;margin:0 0 14px}.footer{font-size:12px;color:var(--muted)}a{color:#185f91}button{border:1px solid #b7cfdc;color:var(--ink);border-radius:8px;background:white;padding:8px 13px;cursor:pointer;font:inherit}@media(max-width:680px){main{padding:18px 12px}.month{padding:12px}.calendar{gap:3px}.day{min-height:42px;padding:3px;text-align:center}.day .match{padding:3px;border-left:0;border-bottom:3px solid #4aa7dc;font-size:10px}.day .match.fortuna{border-color:#9366d5}.day .match .opponent,.day .match .detail,.day .match .weather{display:none}.day .team{font-size:8px}.forecast-card.no-forecast{display:block}.forecast-heading,.forecast-heading.only-mobile{display:block}.forecast-list{grid-template-columns:1fr}.weekday{font-size:10px}.day.empty{min-height:42px}}
-</style></head><body><main><header><div><h1>Agenda de Balaídos</h1><p class="muted">Vigo · Celta y Celta Fortuna</p></div><div><p id="updated" class="muted" aria-live="polite">Cargando calendario…</p><button id="refresh">Actualizar vista</button></div></header><div class="legend"><span><i class="dot celta"></i>Celta</span><span><i class="dot fortuna"></i>Celta Fortuna</span><span class="muted">Desde hoy</span></div><p id="notice" class="note" hidden></p><div id="months"></div><p class="footer">Previsión de los próximos 10 días: temperatura mínima y máxima, estado del cielo, probabilidad máxima horaria de precipitación y acumulado en cada franja, además del total diario (1 mm = 1 l/m²). Fechas sin horario: orientativas. Fuentes: <a href="https://www.laliga.com/clubes/rc-celta/proximos-partidos">LaLiga · Celta</a> · <a href="https://www.laliga.com/clubes/rc-celta-b/proximos-partidos">Celta Fortuna</a> · <a href="https://open-meteo.com/">Open-Meteo</a>. Actualización prevista a las 01:00, hora de Vigo.</p></main><script>
+.day-toggle{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:0;background:#e8f4fb;padding:5px;border-radius:6px;color:#193548;text-align:left;min-height:44px;margin:0 0 4px;cursor:pointer}.day-toggle:hover,.day-toggle:focus-visible{outline:2px solid #1675ad}.day-toggle[aria-expanded=true]{background:#c9e8fb;box-shadow:inset 0 0 0 2px #1675ad}.day-toggle .num{margin:0;color:#193548}.rain-total{font-weight:750;font-size:12px;line-height:1.15;display:flex;flex-wrap:wrap;gap:2px;align-items:baseline}.rain-total small{font-size:10px;font-weight:600}.day-detail{grid-column:1/-1;margin:4px 0 7px;border:1px solid #9ccce7;border-radius:10px;padding:12px;background:#f7fbfd}.day-detail .forecast-card{padding:0;border:0;background:transparent}.day-detail .match-summary{margin:6px 0;font-size:13px}.day-detail[hidden]{display:none}.mobile-matches{display:none}.hint{margin:0 0 12px;color:var(--muted);font-size:13px}@media(max-width:680px){.day-toggle{padding:3px;align-items:center;text-align:center;min-height:56px;gap:2px}.rain-total{font-size:11px;justify-content:center;flex-direction:column;align-items:center;gap:0}.rain-total small{font-size:9px}.day-detail{padding:9px}.day-detail table{font-size:11px}.mobile-matches{display:block;margin-top:12px}.mobile-matches h3{font-size:15px;margin:0 0 8px}}
+</style></head><body><main><header><div><h1>Agenda de Balaídos</h1><p class="muted">Vigo · Celta y Celta Fortuna</p></div><div><p id="updated" class="muted" aria-live="polite">Cargando calendario…</p><button id="refresh">Actualizar vista</button></div></header><div class="legend"><span><i class="dot celta"></i>Celta</span><span><i class="dot fortuna"></i>Celta Fortuna</span><span class="muted">Desde hoy</span></div><p id="notice" class="note" hidden></p><p class="hint">Pulsa una fecha con previsión para ver el tiempo por franjas horarias. 💧 Lluvia acumulada diaria.</p><div id="months"></div><p class="footer">Previsión de los próximos 10 días: temperatura mínima y máxima, estado del cielo, probabilidad máxima horaria de precipitación y acumulado en cada franja, además del total diario (1 mm = 1 l/m²). Fechas sin horario: orientativas. Fuentes: <a href="https://www.laliga.com/clubes/rc-celta/proximos-partidos">LaLiga · Celta</a> · <a href="https://www.laliga.com/clubes/rc-celta-b/proximos-partidos">Celta Fortuna</a> · <a href="https://open-meteo.com/">Open-Meteo</a>. Actualización prevista a las 01:00, hora de Vigo.</p></main><script>
 const tz='Europe/Madrid', $=id=>document.getElementById(id); const dateKey=(d=new Date())=>new Intl.DateTimeFormat('sv-SE',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(d); const fmt=new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric',timeZone:'UTC'}); const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!=null)a.textContent=text;return a}; const number=(x,d=0)=>x==null?'—':Number(x).toLocaleString('es-ES',{maximumFractionDigits:d});function condition(c){if(c==null)return 'Sin datos';if(c===0)return '☀️ Despejado';if(c<=2)return '🌤️ Nubes y claros';if(c===3)return '☁️ Cubierto';if(c<=48)return '🌫️ Niebla';if(c<=67)return '🌧️ Lluvia';if(c<=77)return '❄️ Nieve';if(c<=82)return '🌦️ Chubascos';if(c<=86)return '❄️ Nieve';return '⛈️ Tormenta'}
 function matchCard(m,w,today){
   let a=el('a','match '+(m.team==='Celta Fortuna'?'fortuna':'celta'));
   if(m.url&&m.url.startsWith('https://www.laliga.com/')){a.href=m.url;a.target='_blank';a.rel='noopener'}
   a.append(el('div','team',m.team),el('strong','opponent',m.opponent),
     el('div','detail',(m.time?m.time+' h':'Fecha orientativa · hora pendiente')+' · '+m.competition));
-  let v=w[m.date];
-  a.append(el('div','weather',v?condition(v.code)+' · '+number(v.min)+'–'+number(v.max)+' °C · 💧 '+number(v.prob)+' % · ☔ '+number(v.rain,1)+' l/m²':'Previsión aún no disponible'));
   return a;
 }
-function forecastCard(m,v){
-  let a=el('article','forecast-card '+(m.team==='Celta Fortuna'?'fortuna':'celta')+(v?'':' no-forecast'));
-  let name=el('h3','',''+m.team+' – '+m.opponent);
-  a.append(name,el('div','date',new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(m.date+'T12:00Z'))+' · '+(m.time?m.time+' h':'Hora pendiente')),el('div','detail',m.competition));
-  if(!v){a.append(el('p','weather','Previsión aún no disponible'));return a}
+function forecastCard(key,v,matches){
+  let a=el('article','forecast-card');
+  a.append(el('h3','','Previsión por franjas: '+new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(key+'T12:00Z'))));
+  for(const m of matches)a.append(el('p','match-summary',m.team+' – '+m.opponent+' · '+(m.time?m.time+' h':'Hora pendiente')));
   if(!Array.isArray(v.bands)){a.append(el('p','weather','Previsión por franjas pendiente de actualización'));return a}
   let table=el('table'),head=el('thead'),row=el('tr');
   for(const s of ['Franja','Tiempo','°C','Lluvia %','l/m²']){let th=el('th','',s);th.scope='col';row.append(th)}
   head.append(row);table.append(head);let body=el('tbody');
-  let hour=m.time?Number(m.time.split(':')[0]):null;
+  let hours=matches.filter(m=>m.time).map(m=>Number(m.time.split(':')[0]));
   for(let b of v.bands){
-    let r=el('tr',hour!==null&&hour>=b.start&&hour<b.end?'kickoff':'');
+    let r=el('tr',hours.some(h=>h>=b.start&&h<b.end)?'kickoff':'');
     let fmtHour=n=>String(n===24?0:n).padStart(2,'0');
     let weather=condition(b.code);
     let status=el('td','',b.code==null?'—':weather.split(' ')[0]);status.title=weather;status.setAttribute('aria-label',weather);
     r.append(el('td','',fmtHour(b.start)+'–'+fmtHour(b.end)),status,el('td','',number(b.min)+'–'+number(b.max)),el('td','',number(b.prob)),el('td','',number(b.rain,1)));body.append(r);
   }
   table.append(body);a.append(table,el('p','total','Total diario: '+number(v.rain,1)+' l/m²'));
-  if(hour!==null)a.append(el('p','weather-key','Franja del inicio del partido destacada.'));
+  if(hours.length)a.append(el('p','weather-key','Franja del inicio del partido destacada.'));
   return a;
 }
+let selectedDay=null;
 function render(data){
   let today=dateKey(),[y,m,dayToday]=today.split('-').map(Number);
+  let last=new Date(Date.UTC(y,m-1,dayToday+9)).toISOString().slice(0,10);
+  let weather=data.weather||{},matches=data.matches||[];
+  if(selectedDay&&(selectedDay<today||selectedDay>last||!weather[selectedDay]))selectedDay=null;
   $('months').replaceChildren();
+  const buttons=[],panels=[];
+  function toggle(key,button,panel,dayMatches){
+    let opening=selectedDay!==key;selectedDay=opening?key:null;
+    for(const b of buttons)b.setAttribute('aria-expanded','false');
+    for(const p of panels){p.hidden=true;p.replaceChildren()}
+    if(opening){button.setAttribute('aria-expanded','true');panel.append(forecastCard(key,weather[key],dayMatches));panel.hidden=false;}
+  }
   for(let i=0;i<2;i++){
     let first=new Date(Date.UTC(y,m-1+i,1)),year=first.getUTCFullYear(),month=first.getUTCMonth()+1,prefix=year+'-'+String(month).padStart(2,'0');
-    let section=el('section','month'),grid=el('div','calendar'),forecast=el('div','forecast-list');
+    let section=el('section','month'),grid=el('div','calendar'),mobile=el('div','mobile-matches');
     section.append(el('h2','',fmt.format(first)));
     for(let day of ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'])grid.append(el('div','weekday',day));
-    let firstDay=i===0?dayToday:1;
-    let firstVisible=new Date(Date.UTC(year,month-1,firstDay));
-    for(let j=0;j<(firstVisible.getUTCDay()+6)%7;j++)grid.append(el('div','day empty'));
-    let count=0,forecastCount=0;
-    for(let d=firstDay;d<=new Date(Date.UTC(year,month,0)).getUTCDate();d++){
+    let firstDay=i===0?dayToday:1,days=new Date(Date.UTC(year,month,0)).getUTCDate();
+    let blanks=(new Date(Date.UTC(year,month-1,firstDay)).getUTCDay()+6)%7;
+    for(let j=0;j<blanks;j++)grid.append(el('div','day empty'));
+    let count=0,panel=null;
+    for(let d=firstDay;d<=days;d++){
       let key=prefix+'-'+String(d).padStart(2,'0'),cell=el('div','day'+(key===today?' today':''));
-      cell.append(el('div','num',d));
-      const matches=data.matches.filter(x=>x.date===key&&!x.finished);
-      for(let match of matches){
-        count++;cell.append(matchCard(match,data.weather,today));
-        if(data.weather[key])forecastCount++;
-        forecast.append(forecastCard(match,data.weather[key]));
-      }
+      const dayMatches=matches.filter(x=>x.date===key&&!x.finished);
+      if(!panel){panel=el('div','day-detail');panel.id='detail-'+key;panel.hidden=true;panels.push(panel)}
+      let v=key>=today&&key<=last?weather[key]:null;
+      if(v){
+        const b=el('button','day-toggle');b.type='button';b.append(el('span','num',d));
+        let total=el('span','rain-total');total.append(el('span','','💧 '+number(v.rain,1)),el('small','','l/m²'));b.append(total);
+        b.setAttribute('aria-label',key+', lluvia acumulada '+number(v.rain,1)+' litros por metro cuadrado. Mostrar previsión por franjas');
+        b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',panel.id);buttons.push(b);
+        const here=panel;b.addEventListener('click',()=>toggle(key,b,here,dayMatches));
+        if(selectedDay===key){b.setAttribute('aria-expanded','true');here.append(forecastCard(key,v,dayMatches));here.hidden=false}
+        cell.append(b);
+      }else cell.append(el('div','num',d));
+      for(let match of dayMatches){count++;cell.append(matchCard(match));let card=matchCard(match);card.append(el('div','detail',key.split('-').reverse().join('/')));mobile.append(card)}
       grid.append(cell);
+      if((blanks+d-firstDay+1)%7===0||d===days){
+        for(let j=(blanks+d-firstDay+1)%7;j&&j<7;j++)grid.append(el('div','day empty'));
+        grid.append(panel);panel=null;
+      }
     }
     section.append(grid);
-    if(count){
-      let heading=el('h3','forecast-heading',forecastCount?'Previsión por franjas horarias':'Partidos previstos');
-      if(!forecastCount)heading.classList.add('only-mobile');
-      section.append(heading,forecast);
-    }else section.append(el('p','muted','No hay partidos verificados pendientes para este mes.'));
+    if(count){mobile.prepend(el('h3','','Partidos del mes'));section.append(mobile);}
+    else section.append(el('p','muted','No hay partidos verificados pendientes para este mes.'));
     $('months').append(section);
   }
   $('updated').textContent='Última actualización: '+(data.updated?new Date(data.updated).toLocaleString('es-ES',{timeZone:tz}):'pendiente');
