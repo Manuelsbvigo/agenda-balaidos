@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T23:31:19.592947+01:00",
+  "updated": "2026-12-20T23:44:43.405883+01:00",
   "matches": [
     {
       "team": "Celta Fortuna",
@@ -26,6 +26,15 @@
       "time": null,
       "competition": "LALIGA HYPERMOTION",
       "url": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-rc-celta-fortuna-granada-cf-21",
+      "finished": false
+    },
+    {
+      "team": "Celta",
+      "opponent": "Valencia CF",
+      "date": "2027-01-17",
+      "time": null,
+      "competition": "LALIGA EA SPORTS",
+      "url": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-rc-celta-valencia-cf-20",
       "finished": false
     },
     {
@@ -598,7 +607,5 @@
       ]
     }
   },
-  "warnings": [
-    "Celta · Valencia CF: no se pudo comprobar la sede; excluido."
-  ]
+  "warnings": []
 }
