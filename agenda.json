@@ -1,0 +1,159 @@
+{
+  "updated": "2026-12-20T23:16:48.087736+01:00",
+  "matches": [
+    {
+      "team": "Celta Fortuna",
+      "opponent": "RCD Mallorca",
+      "date": "2026-12-06",
+      "time": "14:00",
+      "competition": "LALIGA HYPERMOTION",
+      "url": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-rc-celta-fortuna-rcd-mallorca-17",
+      "finished": true
+    },
+    {
+      "team": "Celta",
+      "opponent": "Atlético de Madrid",
+      "date": "2026-12-20",
+      "time": "16:15",
+      "competition": "LALIGA EA SPORTS",
+      "url": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-rc-celta-atletico-de-madrid-17",
+      "finished": true
+    },
+    {
+      "team": "Celta Fortuna",
+      "opponent": "CD Eldense",
+      "date": "2026-12-21",
+      "time": "20:30",
+      "competition": "LALIGA HYPERMOTION",
+      "url": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-rc-celta-fortuna-cd-eldense-19",
+      "finished": false
+    },
+    {
+      "team": "Celta",
+      "opponent": "RC Deportivo",
+      "date": "2027-01-03",
+      "time": "21:00",
+      "competition": "LALIGA EA SPORTS",
+      "url": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-rc-celta-rc-deportivo-18",
+      "finished": false
+    },
+    {
+      "team": "Celta Fortuna",
+      "opponent": "Granada CF",
+      "date": "2027-01-10",
+      "time": null,
+      "competition": "LALIGA HYPERMOTION",
+      "url": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-rc-celta-fortuna-granada-cf-21",
+      "finished": false
+    },
+    {
+      "team": "Celta",
+      "opponent": "Valencia CF",
+      "date": "2027-01-17",
+      "time": null,
+      "competition": "LALIGA EA SPORTS",
+      "url": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-rc-celta-valencia-cf-20",
+      "finished": false
+    },
+    {
+      "team": "Celta Fortuna",
+      "opponent": "Burgos CF",
+      "date": "2027-01-24",
+      "time": null,
+      "competition": "LALIGA HYPERMOTION",
+      "url": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-rc-celta-fortuna-burgos-cf-23",
+      "finished": false
+    },
+    {
+      "team": "Celta",
+      "opponent": "Lillestrøm",
+      "date": "2027-01-28",
+      "time": "21:00",
+      "competition": "UEFA Europa League",
+      "url": "https://www.laliga.com/partido/temporada-2026-2027-europa-league-celta-lillestrom-8",
+      "finished": false
+    },
+    {
+      "team": "Celta",
+      "opponent": "Getafe CF",
+      "date": "2027-01-31",
+      "time": null,
+      "competition": "LALIGA EA SPORTS",
+      "url": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-rc-celta-getafe-cf-22",
+      "finished": false
+    }
+  ],
+  "weather": {
+    "2026-12-20": {
+      "code": 80,
+      "min": 11.2,
+      "max": 13.4,
+      "prob": 100,
+      "rain": 6.1
+    },
+    "2026-12-21": {
+      "code": 80,
+      "min": 10.8,
+      "max": 14.8,
+      "prob": 93,
+      "rain": 9.0
+    },
+    "2026-12-22": {
+      "code": 80,
+      "min": 12.0,
+      "max": 14.8,
+      "prob": 90,
+      "rain": 1.3
+    },
+    "2026-12-23": {
+      "code": 45,
+      "min": 10.4,
+      "max": 16.1,
+      "prob": 3,
+      "rain": 0.0
+    },
+    "2026-12-24": {
+      "code": 45,
+      "min": 9.0,
+      "max": 17.1,
+      "prob": 0,
+      "rain": 0.0
+    },
+    "2026-12-25": {
+      "code": 3,
+      "min": 8.0,
+      "max": 17.2,
+      "prob": 0,
+      "rain": 0.0
+    },
+    "2026-12-26": {
+      "code": 45,
+      "min": 6.1,
+      "max": 15.3,
+      "prob": 5,
+      "rain": 0.0
+    },
+    "2026-12-27": {
+      "code": 3,
+      "min": 6.1,
+      "max": 12.7,
+      "prob": 7,
+      "rain": 0.0
+    },
+    "2026-12-28": {
+      "code": 45,
+      "min": 0.5,
+      "max": 14.7,
+      "prob": 0,
+      "rain": 0.0
+    },
+    "2026-12-29": {
+      "code": 45,
+      "min": 3.6,
+      "max": 15.7,
+      "prob": 6,
+      "rain": 0.0
+    }
+  },
+  "warnings": []
+}
