@@ -17,7 +17,7 @@ SESSION = requests.Session()
 SESSION.headers.update({'User-Agent': 'AgendaBalaidos/1.0 (public fixture calendar)', 'Accept-Language': 'es-ES,es;q=0.9'})
 
 def get(url, **kwargs):
-    r = SESSION.get(url, timeout=30, **kwargs)
+    r = SESSION.get(url, timeout=kwargs.pop('timeout', 30), **kwargs)
     r.raise_for_status()
     return r
 
@@ -134,6 +134,217 @@ def club_backup(known):
         except Exception as e:
             print('Error anuncio club', url, repr(e))
     return list(found.values())
+
+RFEF_COMP = 'https://rfef.es/es/competiciones/primera-division'
+
+def league_key(m):
+    if m['team'] != 'Celta' or norm(m['competition']) != 'laliga ea sports':
+        return None
+    n = m.get('journey')
+    if n is None:
+        match = re.search(r'(?:-|(\?|&)journey=)(\d+)
+    # Fetch one extra day to obtain the preceding-hour precipitation at
+    # midnight ending the tenth day. Only ten calendar days are published.
+    h = get('https://api.open-meteo.com/v1/forecast', params={
+        'latitude': 42.2118, 'longitude': -8.7398, 'timezone': 'Europe/Madrid',
+        'timeformat': 'unixtime', 'forecast_days': 11,
+        'hourly': 'weather_code,temperature_2m,precipitation_probability,precipitation'}).json()['hourly']
+    tz = ZoneInfo('Europe/Madrid')
+    by_time = {int(t): i for i, t in enumerate(h['time'])}
+    def values(field, timestamps):
+        if not timestamps or any(t not in by_time for t in timestamps):
+            return None
+        vals = [h[field][by_time[t]] for t in timestamps]
+        return vals if all(v is not None for v in vals) else None
+
+    def aggregate(day, begin, end):
+        midnight = datetime.combine(day, datetime.min.time(), tzinfo=tz)
+        start = int((midnight + timedelta(hours=begin)).timestamp())
+        stop = int((midnight + timedelta(hours=end)).timestamp())
+        # Temperature is instantaneous; precipitation is the preceding hour.
+        instant = list(range(start, stop, 3600))
+        preceding = list(range(start + 3600, stop + 1, 3600))
+        temp = values('temperature_2m', instant)
+        codes = values('weather_code', preceding)
+        prob = values('precipitation_probability', preceding)
+        rain = values('precipitation', preceding)
+        return {'code': max(codes) if codes is not None else None,
+                'min': min(temp) if temp is not None else None,
+                'max': max(temp) if temp is not None else None,
+                'prob': max(prob) if prob is not None else None,
+                'rain': round(sum(rain), 2) if rain is not None else None}
+
+    result = {}
+    for offset in range(10):
+        day = TODAY + timedelta(days=offset)
+        daily = aggregate(day, 0, 24)
+        daily['bands'] = [
+            {'start': begin, 'end': end, **aggregate(day, begin, end)}
+            for begin, end in [(0, 9), (9, 15), (15, 17), (17, 21), (21, 24)]
+        ]
+        if any(b['rain'] is None or b['prob'] is None for b in daily['bands']):
+            print(f'Previsión horaria parcialmente incompleta: {day}')
+        result[day.isoformat()] = daily
+    return result
+
+def main():
+    old = json.loads(PATH.read_text(encoding='utf-8')) if PATH.exists() else {}
+    matches, warnings = [], []
+    failed = set()
+    known = list(old.get('matches', []))
+    unverified = set()
+    failed_fixtures = []
+    for slug, team in TEAMS.items():
+        try:
+            candidates = {m['url']: m for kind in ('proximos-partidos', 'resultados') for m in rows(slug, kind)}
+            known.extend(candidates.values())
+            for m in candidates.values():
+                if m['finished']:
+                    continue
+                try:
+                    if venue(m):
+                        matches.append(m)
+                    else:
+                        unverified.add(fixture_key(m))
+                        warnings.append(f'{team} · {m["opponent"]} ({m["date"]}): sede Balaídos no verificada; excluido.')
+                except Exception as e:
+                    unverified.add(fixture_key(m))
+                    failed_fixtures.append(m)
+                    print('Error ficha', m['url'], repr(e))
+                    warnings.append(f'{team} · {m["opponent"]}: no se pudo comprobar la sede; excluido.')
+            print(team, len(candidates), 'candidatos en el periodo')
+        except Exception as e:
+            failed.add(team)
+            print('Error calendario', team, repr(e))
+            matches.extend(m for m in old.get('matches', []) if m['team'] == team and in_window(m['date']) and not m.get('finished'))
+            warnings.append(f'No se pudo actualizar {team}; se conservan los últimos datos disponibles si existen.')
+    try:
+        backup = club_backup(known)
+        print('Fuente independiente RC Celta:', len(backup), 'anuncios con fecha y sede verificadas')
+        for m in backup:
+            key = fixture_key(m)
+            if m['team'] in failed or key in unverified:
+                matches = [p for p in matches if fixture_key(p) != key]
+                matches.append(m)
+                warnings.append(f'{m["team"]} · {m["opponent"]}: datos recuperados del comunicado oficial del RC Celta.')
+    except Exception as e:
+        print('Error fuente secundaria RC Celta', repr(e))
+        if failed or unverified:
+            warnings.append('Fuente secundaria del RC Celta temporalmente no disponible.')
+    # Reconcile the independent official league calendar with LaLiga.
+    # Prefer the confirmed kickoff in LaLiga; RFEF fills missing fixtures.
+    try:
+        federation = rfef_league()
+        print('Calendario RFEF Primera División:', len(federation), 'partidos pendientes en Balaídos')
+        for f in federation:
+            number = league_key(f)
+            same = lambda p: league_key(p) == number or (p['team'] == 'Celta' and norm(p['competition']) == 'laliga ea sports' and fixture_key(p) == fixture_key(f))
+            if 'Celta' not in failed and any(same(p) for p in matches) and not any(same(p) for p in failed_fixtures):
+                continue
+            candidate = next((p for p in reversed(known) if same(p) and p['url'].startswith(ROOT) and not p.get('finished')), None)
+            if candidate and 'Celta' not in failed:
+                f['opponent'] = candidate['opponent']
+                if candidate['time']:
+                    f['date'], f['time'] = candidate['date'], candidate['time']
+            matches = [p for p in matches if not same(p)]
+            matches.append(f)
+            print('Recuperado por RFEF:', f['opponent'], f['date'], f['time'] or 'Horario pendiente')
+            warnings = [w for w in warnings if not (w.startswith('Celta · ' + f['opponent']) and 'excluido' in w)]
+    except Exception as e:
+        print('Error calendario RFEF', repr(e))
+        warnings.append('Calendario de respaldo RFEF temporalmente no disponible.')
+    # A transient network failure must not erase a previously verified fixture.
+    for m in failed_fixtures:
+        n = league_key(m)
+        same = lambda p: p['url'] == m['url'] or (n is not None and league_key(p) == n)
+        if any(same(p) or (fixture_key(p) == fixture_key(m) and p['date'] == m['date']) for p in matches):
+            continue
+        previous = next((p for p in old.get('matches', []) if same(p) and not p.get('finished')), None)
+        if previous:
+            matches.append({**m, 'url':previous['url']})
+            warnings = [w for w in warnings if not (w.startswith(m['team'] + ' · ' + m['opponent']) and 'excluido' in w)]
+            warnings.append(f'{m["team"]} · {m["opponent"]}: conservada la sede previamente verificada, pendiente de nueva comprobación.')
+    try:
+        forecast = weather()
+        if len(forecast) != 10: raise ValueError('Previsión incompleta')
+    except Exception as e:
+        print('Error meteorología', repr(e))
+        forecast = {}
+        warnings.append('Previsión meteorológica temporalmente no disponible.')
+    result = {'updated': datetime.now(ZoneInfo('Europe/Madrid')).isoformat(),
+              'matches': sorted(matches, key=lambda x: (x['date'], x['time'] or '', x['team'])),
+              'weather': forecast, 'warnings': warnings}
+    PATH.write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    print(len(matches), 'partidos verificados;', len(forecast), 'días de previsión;', len(warnings), 'avisos')
+
+if __name__ == '__main__':
+    main()
+
+, m['url'])
+        n = int(match.group(2)) if match else None
+    return n
+
+def rfef_league():
+    # Discover the competition and season from the official current-season page.
+    # Only the match's own stadium, not the club's usual ground, is accepted.
+    def page(url):
+        return BeautifulSoup(get(url, timeout=15).text, 'html.parser')
+    home = page(RFEF_COMP)
+    link = home.select_one('a[href*="/es/resultados?competition="]')
+    if not link:
+        raise ValueError('RFEF: enlace de competición no encontrado')
+    base = urljoin(RFEF_COMP, link['href'])
+    if not base.startswith('https://rfef.es/es/resultados?'):
+        raise ValueError('RFEF: enlace inesperado')
+    calendar = page(base)
+    options = calendar.select('select[name="journey"] option')
+    if not options:
+        raise ValueError('RFEF: calendario de jornadas no encontrado')
+    found = []
+    for opt in options:
+        raw = opt.get('value', '')
+        d = re.search(r'\b(\d{2}-\d{2}-\d{4})\b', opt.get_text(' ', strip=True))
+        if not raw.isdigit() or not d:
+            continue
+        reference = datetime.strptime(d.group(1), '%d-%m-%Y').date()
+        if not START - timedelta(days=4) <= reference < END + timedelta(days=4):
+            continue
+        url = base + '&journey=' + raw
+        try:
+            result = page(url)
+            title = result.select_one('#results h3')
+            if not title or not re.fullmatch(r'Jornada\s+' + raw, title.get_text(' ', strip=True)):
+                raise ValueError('Jornada incorrecta')
+            cards = result.select('#results > div.row.align-items-stretch')
+            if not cards:
+                raise ValueError('Sin partidos reconocibles')
+            for card in cards:
+                teams = card.select('img[alt]')
+                if len(teams) != 2 or norm(teams[0]['alt']) not in {'rc celta de vigo', 'rc celta', 'celta'}:
+                    continue
+                marker = card.select_one('.fa-map-marker-alt')
+                clock = card.select_one('.fa-clock')
+                score = card.select_one('.text-lg')
+                if not marker or not clock or not score:
+                    continue
+                if not re.fullmatch(r'(estadio\s+)?(abanca\s+)?balaidos', norm(marker.parent.parent.get_text(' ', strip=True))):
+                    continue
+                if score.get_text(' ', strip=True) != '-':
+                    continue
+                stamp = clock.parent.get_text(' ', strip=True)
+                parsed = re.search(r'\b(\d{2}/\d{2}/\d{4})\b', stamp)
+                if not parsed:
+                    continue
+                day = datetime.strptime(parsed.group(1), '%d/%m/%Y').date().isoformat()
+                if not in_window(day):
+                    continue
+                hour = re.search(r'\b\d{2}:\d{2}\b', stamp)
+                found.append({'team':'Celta','opponent':teams[1]['alt'],'date':day,
+                              'time':hour.group() if hour else None,'competition':'LALIGA EA SPORTS',
+                              'url':url,'journey':int(raw),'finished':False})
+        except Exception as e:
+            print('Error jornada RFEF', raw, repr(e))
+    return found
 
 def weather():
     # Fetch one extra day to obtain the preceding-hour precipitation at
