@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T15:09:49.453973+01:00",
+  "updated": "2026-12-21T16:10:55.293086+01:00",
   "matches": [
     {
       "team": "Celta Fortuna",
@@ -607,7 +607,5 @@
       ]
     }
   },
-  "warnings": [
-    "No se pudo actualizar Celta Fortuna; se conservan los últimos datos disponibles si existen."
-  ]
+  "warnings": []
 }
