@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T01:49:55.919353+01:00",
+  "updated": "2026-12-31T01:49:05.898938+01:00",
   "matches": [
     {
       "team": "Celta",
@@ -7,7 +7,8 @@
       "date": "2027-01-03",
       "time": "21:00",
       "competition": "LALIGA EA SPORTS",
-      "url": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-rc-celta-rc-deportivo-18",
+      "url": "https://rfef.es/es/resultados?competition=33836084&group=33836085&journey=18",
+      "journey": 18,
       "finished": false
     },
     {
@@ -23,9 +24,10 @@
       "team": "Celta",
       "opponent": "Valencia CF",
       "date": "2027-01-17",
-      "time": "21:00",
+      "time": null,
       "competition": "LALIGA EA SPORTS",
-      "url": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-rc-celta-valencia-cf-20",
+      "url": "https://rfef.es/es/resultados?competition=33836084&group=33836085&journey=20",
+      "journey": 20,
       "finished": false
     },
     {
@@ -52,447 +54,286 @@
       "date": "2027-01-31",
       "time": null,
       "competition": "LALIGA EA SPORTS",
-      "url": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-rc-celta-getafe-cf-22",
+      "url": "https://rfef.es/es/resultados?competition=33836084&group=33836085&journey=22",
+      "journey": 22,
       "finished": false
     }
   ],
   "weather": {
-    "2026-12-30": {
+    "2026-12-31": {
       "code": 80,
       "min": 9.3,
-      "max": 14.2,
-      "prob": 95,
-      "rain": 5.5,
+      "max": 11.8,
+      "prob": 15,
+      "rain": 0.5,
       "bands": [
         {
           "start": 0,
           "end": 9,
           "code": 3,
-          "min": 9.3,
-          "max": 11.6,
-          "prob": 3,
+          "min": 10.0,
+          "max": 11.2,
+          "prob": 15,
           "rain": 0.0
         },
         {
           "start": 9,
           "end": 15,
-          "code": 61,
-          "min": 10.2,
-          "max": 14.2,
-          "prob": 95,
-          "rain": 2.1
-        },
-        {
-          "start": 15,
-          "end": 17,
-          "code": 80,
-          "min": 13.2,
-          "max": 13.5,
-          "prob": 93,
-          "rain": 2.3
-        },
-        {
-          "start": 17,
-          "end": 21,
-          "code": 80,
-          "min": 12.5,
-          "max": 13.7,
-          "prob": 55,
-          "rain": 0.4
-        },
-        {
-          "start": 21,
-          "end": 24,
-          "code": 80,
-          "min": 11.0,
-          "max": 12.0,
-          "prob": 23,
-          "rain": 0.7
-        }
-      ]
-    },
-    "2026-12-31": {
-      "code": 61,
-      "min": 10.5,
-      "max": 12.7,
-      "prob": 28,
-      "rain": 1.0,
-      "bands": [
-        {
-          "start": 0,
-          "end": 9,
-          "code": 61,
-          "min": 10.5,
-          "max": 11.8,
-          "prob": 28,
-          "rain": 0.9
-        },
-        {
-          "start": 9,
-          "end": 15,
-          "code": 3,
-          "min": 10.6,
-          "max": 12.2,
-          "prob": 18,
+          "code": 2,
+          "min": 9.8,
+          "max": 11.6,
+          "prob": 5,
           "rain": 0.0
         },
         {
           "start": 15,
           "end": 17,
           "code": 2,
-          "min": 12.5,
-          "max": 12.7,
-          "prob": 3,
+          "min": 11.7,
+          "max": 11.8,
+          "prob": 0,
           "rain": 0.0
         },
         {
           "start": 17,
           "end": 21,
-          "code": 3,
-          "min": 11.5,
-          "max": 12.5,
-          "prob": 6,
+          "code": 2,
+          "min": 10.1,
+          "max": 11.2,
+          "prob": 3,
           "rain": 0.0
         },
         {
           "start": 21,
           "end": 24,
-          "code": 3,
-          "min": 10.8,
-          "max": 11.4,
-          "prob": 26,
-          "rain": 0.1
+          "code": 80,
+          "min": 9.3,
+          "max": 9.5,
+          "prob": 15,
+          "rain": 0.5
         }
       ]
     },
     "2027-01-01": {
       "code": 80,
-      "min": 11.3,
-      "max": 14.2,
-      "prob": 75,
-      "rain": 3.0,
+      "min": 9.7,
+      "max": 13.8,
+      "prob": 85,
+      "rain": 4.9,
       "bands": [
         {
           "start": 0,
           "end": 9,
           "code": 61,
-          "min": 11.3,
-          "max": 12.6,
-          "prob": 43,
-          "rain": 0.9
+          "min": 9.7,
+          "max": 12.0,
+          "prob": 30,
+          "rain": 1.8
         },
         {
           "start": 9,
           "end": 15,
           "code": 3,
-          "min": 12.9,
-          "max": 14.0,
+          "min": 12.2,
+          "max": 13.7,
           "prob": 43,
-          "rain": 0.1
+          "rain": 0.4
         },
         {
           "start": 15,
           "end": 17,
-          "code": 61,
-          "min": 14.0,
-          "max": 14.0,
-          "prob": 42,
-          "rain": 0.3
+          "code": 3,
+          "min": 13.5,
+          "max": 13.6,
+          "prob": 50,
+          "rain": 0.2
         },
         {
           "start": 17,
           "end": 21,
           "code": 61,
-          "min": 14.0,
-          "max": 14.2,
-          "prob": 62,
-          "rain": 0.7
+          "min": 13.6,
+          "max": 13.7,
+          "prob": 83,
+          "rain": 0.9
         },
         {
           "start": 21,
           "end": 24,
           "code": 80,
-          "min": 14.0,
-          "max": 14.2,
-          "prob": 75,
-          "rain": 1.0
+          "min": 13.6,
+          "max": 13.8,
+          "prob": 85,
+          "rain": 1.6
         }
       ]
     },
     "2027-01-02": {
-      "code": 61,
-      "min": 14.3,
-      "max": 15.8,
-      "prob": 94,
-      "rain": 12.3,
+      "code": 80,
+      "min": 13.5,
+      "max": 15.1,
+      "prob": 100,
+      "rain": 19.7,
       "bands": [
         {
           "start": 0,
           "end": 9,
-          "code": 61,
-          "min": 14.3,
-          "max": 14.8,
-          "prob": 84,
-          "rain": 1.7
+          "code": 63,
+          "min": 13.8,
+          "max": 14.7,
+          "prob": 100,
+          "rain": 13.0
         },
         {
           "start": 9,
           "end": 15,
-          "code": 61,
-          "min": 14.6,
+          "code": 80,
+          "min": 14.8,
           "max": 15.1,
-          "prob": 86,
-          "rain": 6.5
+          "prob": 100,
+          "rain": 3.7
         },
         {
           "start": 15,
           "end": 17,
-          "code": 61,
-          "min": 15.2,
-          "max": 15.3,
-          "prob": 87,
-          "rain": 0.9
+          "code": 80,
+          "min": 14.8,
+          "max": 14.9,
+          "prob": 80,
+          "rain": 1.1
         },
         {
           "start": 17,
           "end": 21,
-          "code": 61,
-          "min": 15.3,
-          "max": 15.5,
-          "prob": 91,
-          "rain": 2.4
+          "code": 80,
+          "min": 14.0,
+          "max": 14.8,
+          "prob": 76,
+          "rain": 0.9
         },
         {
           "start": 21,
           "end": 24,
-          "code": 3,
-          "min": 15.6,
-          "max": 15.8,
-          "prob": 94,
-          "rain": 0.8
+          "code": 61,
+          "min": 13.5,
+          "max": 13.8,
+          "prob": 67,
+          "rain": 1.0
         }
       ]
     },
     "2027-01-03": {
-      "code": 3,
-      "min": 15.3,
-      "max": 16.3,
-      "prob": 93,
-      "rain": 2.56,
+      "code": 61,
+      "min": 11.2,
+      "max": 13.5,
+      "prob": 73,
+      "rain": 5.3,
       "bands": [
         {
           "start": 0,
           "end": 9,
-          "code": 3,
-          "min": 15.6,
-          "max": 15.7,
-          "prob": 93,
-          "rain": 1.2
+          "code": 61,
+          "min": 12.9,
+          "max": 13.3,
+          "prob": 73,
+          "rain": 5.0
         },
         {
           "start": 9,
           "end": 15,
-          "code": 3,
-          "min": 15.8,
-          "max": 16.3,
-          "prob": 52,
-          "rain": 0.6
+          "code": 61,
+          "min": 12.6,
+          "max": 13.5,
+          "prob": 62,
+          "rain": 0.3
         },
         {
           "start": 15,
           "end": 17,
           "code": 3,
-          "min": 16.0,
-          "max": 16.1,
-          "prob": 37,
-          "rain": 0.18
+          "min": 13.4,
+          "max": 13.5,
+          "prob": 42,
+          "rain": 0.0
         },
         {
           "start": 17,
           "end": 21,
           "code": 3,
-          "min": 15.4,
-          "max": 15.8,
+          "min": 12.3,
+          "max": 13.2,
           "prob": 39,
-          "rain": 0.28
+          "rain": 0.0
         },
         {
           "start": 21,
           "end": 24,
           "code": 3,
-          "min": 15.3,
-          "max": 15.5,
-          "prob": 44,
-          "rain": 0.3
+          "min": 11.2,
+          "max": 12.1,
+          "prob": 34,
+          "rain": 0.0
         }
       ]
     },
     "2027-01-04": {
-      "code": 80,
-      "min": 14.2,
-      "max": 15.8,
-      "prob": 50,
-      "rain": 3.9,
+      "code": 61,
+      "min": 10.1,
+      "max": 14.5,
+      "prob": 30,
+      "rain": 0.76,
       "bands": [
         {
           "start": 0,
           "end": 9,
-          "code": 80,
-          "min": 14.6,
-          "max": 15.3,
-          "prob": 50,
-          "rain": 1.5
+          "code": 3,
+          "min": 10.1,
+          "max": 11.6,
+          "prob": 30,
+          "rain": 0.0
         },
         {
           "start": 9,
           "end": 15,
-          "code": 80,
-          "min": 15.2,
-          "max": 15.7,
-          "prob": 50,
-          "rain": 0.9
+          "code": 61,
+          "min": 11.5,
+          "max": 14.5,
+          "prob": 25,
+          "rain": 0.4
         },
         {
           "start": 15,
           "end": 17,
-          "code": 80,
-          "min": 15.7,
-          "max": 15.8,
-          "prob": 49,
-          "rain": 0.4
+          "code": 3,
+          "min": 14.4,
+          "max": 14.5,
+          "prob": 20,
+          "rain": 0.28
         },
         {
           "start": 17,
           "end": 21,
-          "code": 80,
-          "min": 15.0,
-          "max": 15.6,
-          "prob": 48,
-          "rain": 0.8
+          "code": 3,
+          "min": 14.1,
+          "max": 14.4,
+          "prob": 15,
+          "rain": 0.08
         },
         {
           "start": 21,
           "end": 24,
           "code": 3,
-          "min": 14.2,
-          "max": 14.7,
-          "prob": 44,
-          "rain": 0.3
+          "min": 13.9,
+          "max": 14.0,
+          "prob": 11,
+          "rain": 0.0
         }
       ]
     },
     "2027-01-05": {
-      "code": 3,
-      "min": 12.2,
-      "max": 15.7,
-      "prob": 40,
-      "rain": 1.3,
-      "bands": [
-        {
-          "start": 0,
-          "end": 9,
-          "code": 3,
-          "min": 13.7,
-          "max": 14.2,
-          "prob": 40,
-          "rain": 1.2
-        },
-        {
-          "start": 9,
-          "end": 15,
-          "code": 2,
-          "min": 13.6,
-          "max": 15.6,
-          "prob": 23,
-          "rain": 0.1
-        },
-        {
-          "start": 15,
-          "end": 17,
-          "code": 2,
-          "min": 15.6,
-          "max": 15.7,
-          "prob": 15,
-          "rain": 0.0
-        },
-        {
-          "start": 17,
-          "end": 21,
-          "code": 3,
-          "min": 13.9,
-          "max": 15.2,
-          "prob": 14,
-          "rain": 0.0
-        },
-        {
-          "start": 21,
-          "end": 24,
-          "code": 3,
-          "min": 12.2,
-          "max": 13.7,
-          "prob": 14,
-          "rain": 0.0
-        }
-      ]
-    },
-    "2027-01-06": {
-      "code": 51,
-      "min": 7.9,
-      "max": 14.3,
-      "prob": 12,
-      "rain": 0.6,
-      "bands": [
-        {
-          "start": 0,
-          "end": 9,
-          "code": 3,
-          "min": 7.9,
-          "max": 10.7,
-          "prob": 12,
-          "rain": 0.0
-        },
-        {
-          "start": 9,
-          "end": 15,
-          "code": 51,
-          "min": 10.5,
-          "max": 14.3,
-          "prob": 5,
-          "rain": 0.2
-        },
-        {
-          "start": 15,
-          "end": 17,
-          "code": 51,
-          "min": 13.6,
-          "max": 14.0,
-          "prob": 5,
-          "rain": 0.2
-        },
-        {
-          "start": 17,
-          "end": 21,
-          "code": 51,
-          "min": 11.9,
-          "max": 13.0,
-          "prob": 6,
-          "rain": 0.2
-        },
-        {
-          "start": 21,
-          "end": 24,
-          "code": 2,
-          "min": 11.6,
-          "max": 11.8,
-          "prob": 6,
-          "rain": 0.0
-        }
-      ]
-    },
-    "2027-01-07": {
       "code": 45,
-      "min": 5.2,
-      "max": 13.3,
+      "min": 10.7,
+      "max": 16.8,
       "prob": 10,
       "rain": 0.0,
       "bands": [
@@ -500,9 +341,63 @@
           "start": 0,
           "end": 9,
           "code": 45,
-          "min": 5.2,
-          "max": 11.3,
+          "min": 10.9,
+          "max": 13.8,
+          "prob": 10,
+          "rain": 0.0
+        },
+        {
+          "start": 9,
+          "end": 15,
+          "code": 45,
+          "min": 10.7,
+          "max": 16.5,
+          "prob": 10,
+          "rain": 0.0
+        },
+        {
+          "start": 15,
+          "end": 17,
+          "code": 2,
+          "min": 16.8,
+          "max": 16.8,
+          "prob": 9,
+          "rain": 0.0
+        },
+        {
+          "start": 17,
+          "end": 21,
+          "code": 2,
+          "min": 14.0,
+          "max": 16.3,
+          "prob": 8,
+          "rain": 0.0
+        },
+        {
+          "start": 21,
+          "end": 24,
+          "code": 45,
+          "min": 11.9,
+          "max": 13.4,
           "prob": 6,
+          "rain": 0.0
+        }
+      ]
+    },
+    "2027-01-06": {
+      "code": 45,
+      "min": 7.1,
+      "max": 15.5,
+      "prob": 5,
+      "rain": 0.0,
+      "bands": [
+        {
+          "start": 0,
+          "end": 9,
+          "code": 45,
+          "min": 7.4,
+          "max": 11.0,
+          "prob": 5,
           "rain": 0.0
         },
         {
@@ -510,70 +405,178 @@
           "end": 15,
           "code": 45,
           "min": 7.1,
-          "max": 13.2,
-          "prob": 10,
+          "max": 15.2,
+          "prob": 5,
           "rain": 0.0
         },
         {
           "start": 15,
           "end": 17,
-          "code": 0,
-          "min": 13.1,
-          "max": 13.3,
-          "prob": 9,
+          "code": 1,
+          "min": 15.4,
+          "max": 15.5,
+          "prob": 5,
           "rain": 0.0
         },
         {
           "start": 17,
           "end": 21,
           "code": 1,
-          "min": 10.3,
-          "max": 12.7,
-          "prob": 7,
+          "min": 11.4,
+          "max": 14.8,
+          "prob": 4,
           "rain": 0.0
         },
         {
           "start": 21,
           "end": 24,
-          "code": 3,
-          "min": 5.4,
-          "max": 8.8,
-          "prob": 5,
+          "code": 45,
+          "min": 8.9,
+          "max": 10.2,
+          "prob": 3,
           "rain": 0.0
         }
       ]
     },
-    "2027-01-08": {
+    "2027-01-07": {
       "code": 45,
-      "min": 2.4,
-      "max": 13.4,
-      "prob": 12,
+      "min": 7.0,
+      "max": 14.5,
+      "prob": 8,
       "rain": 0.0,
       "bands": [
         {
           "start": 0,
           "end": 9,
           "code": 45,
-          "min": 2.4,
-          "max": 5.3,
-          "prob": 4,
+          "min": 9.0,
+          "max": 11.0,
+          "prob": 5,
           "rain": 0.0
         },
         {
           "start": 9,
           "end": 15,
-          "code": 2,
-          "min": 6.9,
-          "max": 13.3,
+          "code": 3,
+          "min": 11.8,
+          "max": 14.5,
           "prob": 7,
           "rain": 0.0
         },
         {
           "start": 15,
           "end": 17,
+          "code": 1,
+          "min": 13.0,
+          "max": 13.7,
+          "prob": 7,
+          "rain": 0.0
+        },
+        {
+          "start": 17,
+          "end": 21,
+          "code": 1,
+          "min": 9.6,
+          "max": 12.1,
+          "prob": 8,
+          "rain": 0.0
+        },
+        {
+          "start": 21,
+          "end": 24,
+          "code": 3,
+          "min": 7.0,
+          "max": 8.7,
+          "prob": 8,
+          "rain": 0.0
+        }
+      ]
+    },
+    "2027-01-08": {
+      "code": 45,
+      "min": 4.6,
+      "max": 12.3,
+      "prob": 11,
+      "rain": 0.0,
+      "bands": [
+        {
+          "start": 0,
+          "end": 9,
+          "code": 45,
+          "min": 4.6,
+          "max": 6.2,
+          "prob": 10,
+          "rain": 0.0
+        },
+        {
+          "start": 9,
+          "end": 15,
+          "code": 45,
+          "min": 7.2,
+          "max": 12.3,
+          "prob": 8,
+          "rain": 0.0
+        },
+        {
+          "start": 15,
+          "end": 17,
           "code": 0,
-          "min": 13.2,
-          "max": 13.4,
+          "min": 11.9,
+          "max": 12.2,
+          "prob": 5,
+          "rain": 0.0
+        },
+        {
+          "start": 17,
+          "end": 21,
+          "code": 1,
+          "min": 9.1,
+          "max": 11.4,
+          "prob": 8,
+          "rain": 0.0
+        },
+        {
+          "start": 21,
+          "end": 24,
+          "code": 45,
+          "min": 5.2,
+          "max": 7.9,
+          "prob": 11,
+          "rain": 0.0
+        }
+      ]
+    },
+    "2027-01-09": {
+      "code": 45,
+      "min": 2.3,
+      "max": 13.8,
+      "prob": 13,
+      "rain": 0.0,
+      "bands": [
+        {
+          "start": 0,
+          "end": 9,
+          "code": 45,
+          "min": 2.3,
+          "max": 4.7,
+          "prob": 13,
+          "rain": 0.0
+        },
+        {
+          "start": 9,
+          "end": 15,
+          "code": 1,
+          "min": 6.6,
+          "max": 13.8,
+          "prob": 11,
+          "rain": 0.0
+        },
+        {
+          "start": 15,
+          "end": 17,
+          "code": 0,
+          "min": 12.9,
+          "max": 13.5,
           "prob": 10,
           "rain": 0.0
         },
@@ -581,22 +584,25 @@
           "start": 17,
           "end": 21,
           "code": 1,
-          "min": 10.3,
-          "max": 12.8,
-          "prob": 12,
+          "min": 9.0,
+          "max": 12.0,
+          "prob": 10,
           "rain": 0.0
         },
         {
           "start": 21,
           "end": 24,
-          "code": 3,
-          "min": 5.5,
-          "max": 8.9,
-          "prob": 10,
+          "code": 45,
+          "min": 5.0,
+          "max": 7.7,
+          "prob": 6,
           "rain": 0.0
         }
       ]
     }
   },
-  "warnings": []
+  "warnings": [
+    "No se pudo actualizar Celta; se conservan los últimos datos disponibles si existen.",
+    "Celta · RC Deportivo: datos recuperados del comunicado oficial del RC Celta."
+  ]
 }
